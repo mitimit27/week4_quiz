@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora & Ulysses Reading Comprehension</title>
+    <style>
+        :root { --primary: #2563eb; --bg: #f8fafc; --text: #1e293b; }
+        body { font-family: 'Malgun Gothic', sans-serif; background: var(--bg); color: var(--text); padding: 20px; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 15px; shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 10px; }
+        .question-block { margin-bottom: 30px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 10px; }
+        .question-text { font-weight: bold; font-size: 1.1rem; margin-bottom: 15px; }
+        .options label { display: block; padding: 10px; cursor: pointer; border-radius: 5px; transition: 0.2s; }
+        .options label:hover { background: #eff6ff; }
+        input[type="radio"] { margin-right: 10px; }
+        .submit-btn { display: block; width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        #result { display: none; margin-top: 20px; padding: 20px; border-radius: 10px; text-align: center; font-weight: bold; }
+        .correct { background: #dcfce7; color: #166534; }
+        .wrong { color: #ef4444; font-size: 0.9rem; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Reading Comprehension (Ch. 20-28)</h1>
+    <p style="text-align: right; color: #64748b;">이름: __________</p>
+
+    <form id="quizForm">
+        <div class="question-block">
+            <div class="question-text">1. 울리세스가 타자기로 친 첫 번째 문구의 마지막 내용은 무엇이었나요?</div>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> I can fly high.</label>
+                <label><input type="radio" name="q1" value="b"> I am very, very hungry.</label>
+                <label><input type="radio" name="q1" value="c"> Flora is my best friend.</label>
+                <label><input type="radio" name="q1" value="d"> The universe is random.</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">2. 윌리엄 스파이버는 울리세스의 글을 보고 "은유가 아닌 ______"라고 말했습니다. 빈칸에 알맞은 단어는?</div>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> Literal (문자 그대로의)</label>
+                <label><input type="radio" name="q2" value="b"> Sincere (진심 어린)</label>
+                <label><input type="radio" name="q2" value="c"> Funny (웃기는)</label>
+                <label><input type="radio" name="q2" value="d"> Tragic (비극적인)</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">3. 도넛 가게의 웨이트리스 리타(Rita)의 머리 모양을 보고 플로라는 누구를 떠올렸나요?</div>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> Flora's Mother</label>
+                <label><input type="radio" name="q3" value="b"> Dolores the Parrot</label>
+                <label><input type="radio" name="q3" value="c"> Marie Antoinette</label>
+                <label><input type="radio" name="q3" value="d"> A Superhero</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">4. 플로라가 도넛 가게 표지판을 보며 느낀 공포인 "What if we are all donuts just waiting to be dunked?"는 어떤 의미인가요?</div>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> 도넛을 공짜로 먹고 싶다는 뜻</label>
+                <label><input type="radio" name="q4" value="b"> 인간은 운명 앞에서 무력한 존재일지도 모른다는 불안감</label>
+                <label><input type="radio" name="q4" value="c"> 수영장에서 다이빙을 하고 싶다는 희망</label>
+                <label><input type="radio" name="q4" value="d"> 아빠가 도넛을 사주지 않을까봐 걱정하는 마음</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">5. 닥터 미샴이 말한 울리세스의 가장 위대한 '능력'은 무엇인가요?</div>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> The ability to fly (비행 능력)</label>
+                <label><input type="radio" name="q5" value="b"> The ability to type (타자 실력)</label>
+                <label><input type="radio" name="q5" value="c"> The ability to understand (이해하는 능력)</label>
+                <label><input type="radio" name="q5" value="d"> The ability to fight (전투 능력)</label>
+            </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="checkAnswers()">제출 및 점수 확인</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function checkAnswers() {
+        const answers = { q1: 'b', q2: 'a', q3: 'c', q4: 'b', q5: 'c' };
+        let score = 0;
+        const form = document.getElementById('quizForm');
+        const formData = new FormData(form);
+
+        for (let [q, a] of Object.entries(answers)) {
+            if (formData.get(q) === a) {
+                score++;
+            }
+        }
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        resultDiv.className = score === 5 ? 'correct' : 'wrong';
+        resultDiv.style.background = score === 5 ? '#dcfce7' : '#fee2e2';
+        resultDiv.innerHTML = `결과: 5문제 중 ${score}문제를 맞히셨습니다! <br> ${score === 5 ? '완벽해요! 내용을 아주 잘 이해하고 있습니다.' : '틀린 문제를 다시 한번 확인해보세요.'}`;
+    }
+</script>
+
+</body>
+</html>
